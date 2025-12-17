@@ -23,16 +23,16 @@ public class Task {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id",nullable = false)
-    private int id;
+    private Integer id;
 
-    @Column(name = "title",nullable = true)
+    @Column(name = "title",nullable = false)
     private String title;
 
     @Column(name = "description",nullable = true)
     private String description;
 
-    @Column(name = "urgency",nullable = true)
-    private int urgency;
+    @Column(name = "urgency",nullable = false)
+    private Integer urgency;
 
     @Column(name = "deadline",nullable = true)
     private LocalDate deadline;
@@ -41,10 +41,10 @@ public class Task {
     @Column(name = "status",length = 100)
     private Status status =  Status.PENDING;
 
-    @Column(name = "priorityscore",nullable = true)
-    private int priorityscore;
+    @Column(name = "priorityscore")
+    private Integer priorityscore;
 
     @Column(name = "created_at", nullable = false)
-    private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime created_at = LocalDateTime.now();
 
 }
